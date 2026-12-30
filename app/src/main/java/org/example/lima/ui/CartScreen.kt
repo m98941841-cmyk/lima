@@ -80,7 +80,7 @@ fun CartScreen(viewModel: StoreViewModel) {
                             }
 
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                IconButton(onClick = { viewModel.removeFromCart(item.product) }) {
+                                IconButton(onClick = { viewModel.removeFromCart(item) }) {
                                     Text("-", fontWeight = FontWeight.Bold, fontSize = 20.sp)
                                 }
                                 Text(
@@ -139,8 +139,6 @@ fun CartScreen(viewModel: StoreViewModel) {
             confirmButton = {
                 TextButton(onClick = {
                     showCheckoutDialog = false
-                    // Clear cart after checkout
-                    // or handle checkout
                 }) {
                     Text("تایید")
                 }

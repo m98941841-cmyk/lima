@@ -14,6 +14,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import org.example.lima.model.Product
 import org.example.lima.viewmodel.StoreViewModel
 
@@ -386,6 +388,7 @@ fun CartScreenWithCheckout(viewModel: StoreViewModel, onProceedToCheckout: () ->
 @Composable
 fun ProfileScreenAdvanced(viewModel: StoreViewModel, onNavigateToAdmin: () -> Unit, onNavigateToOrders: () -> Unit) {
     var tapCount by remember { mutableStateOf(0) }
+    val coroutineScope = rememberCoroutineScope()
     var showPasswordDialog by remember { mutableStateOf(false) }
     var passwordInput by remember { mutableStateOf("") }
     var passwordError by remember { mutableStateOf(false) }
@@ -414,8 +417,8 @@ fun ProfileScreenAdvanced(viewModel: StoreViewModel, onNavigateToAdmin: () -> Un
                                 tapCount = 0
                                 showPasswordDialog = true
                             }
-                            kotlinx.coroutines.MainScope().launch {
-                                kotlinx.coroutines.delay(1500)
+                            coroutineScope.launch {
+                                delay(1500)
                                 tapCount = 0
                             }
                         },
