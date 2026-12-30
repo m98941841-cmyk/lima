@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.LimaStore" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/olive_primary</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/olive_container</item>
+    </style>
+</resources>
