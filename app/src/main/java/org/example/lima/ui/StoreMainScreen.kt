@@ -1,3 +1,5 @@
+@file:OptIn(ExperimentalMaterial3Api::class)
+
 package org.example.lima.ui
 
 import androidx.compose.foundation.background
@@ -537,6 +539,7 @@ fun ProfileScreenAdvanced(viewModel: StoreViewModel, onNavigateToAdmin: () -> Un
             confirmButton = {
                 TextButton(onClick = {
                     if (passwordInput == "lima2026") {
+                        viewModel.isAdmin = titleInput.isEmpty() // or true
                         viewModel.isAdmin = true
                         showPasswordDialog = false
                         passwordInput = ""
