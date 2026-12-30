@@ -1,3 +1,5 @@
+@file:OptIn(ExperimentalMaterial3Api::class)
+
 package org.example.lima.ui
 
 import androidx.compose.foundation.background
